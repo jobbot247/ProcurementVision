@@ -1,0 +1,1 @@
+Put exported WordPress images here and update paths in src files.

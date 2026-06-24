@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #4b5563;
+  background: #f7f7f7;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #f7f7f7;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-link {
+  color: #08b5c8;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: #000000;
+}
+
+img,
+video,
+svg,
+canvas,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+.mobile-skyline-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (hover: none), (pointer: coarse), (max-device-width: 1024px) {
+  .home-feature-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+a {
+  overflow-wrap: anywhere;
+}
+
+.contact-input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  background: white;
+  padding: 1rem 1.1rem;
+  font: inherit;
+  color: #334155;
+  outline: none;
+}
+
+.contact-input:focus {
+  border-color: #2cb8c9;
+  box-shadow: 0 0 0 3px rgba(44, 184, 201, 0.15);
+}
