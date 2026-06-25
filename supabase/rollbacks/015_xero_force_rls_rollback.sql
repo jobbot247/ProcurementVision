@@ -1,6 +1,8 @@
 -- Rollback: 015_xero_force_rls_rollback.sql
 -- Target repo: jobbot247/tradieflow. Reverses 015_xero_force_rls.sql.
--- WARNING: After rollback, service_role can bypass RLS on these tables.
+-- WARNING: After rollback, table-owner access is no longer subject to RLS on
+-- these tables. Browser access remains denied and service-role use remains
+-- server-side only, but the owner-subject-to-RLS guarantee is removed.
 -- Only run under explicit Vinod authorisation.
 
 ALTER TABLE xero_oauth_states        NO FORCE ROW LEVEL SECURITY;

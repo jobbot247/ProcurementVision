@@ -1,7 +1,8 @@
 -- Migration: 015_xero_force_rls.sql
 -- Target repo: jobbot247/tradieflow (post-merge corrective for PR #66).
--- Adds FORCE ROW LEVEL SECURITY to all Xero tables so that service_role
--- connections cannot bypass RLS on sensitive data.
+-- Adds FORCE ROW LEVEL SECURITY to all Xero tables. FORCE ROW LEVEL SECURITY
+-- makes table-owner access subject to RLS. Browser access remains denied, and
+-- service-role use remains server-side only.
 --
 -- Ted finding: FORCE ROW LEVEL SECURITY was absent from credential/audit tables.
 -- Live-schema verification (2026-06-25) confirmed:
@@ -17,7 +18,7 @@
 -- tokens, invoice financial data, Xero sync state logic, retry behaviour, or
 -- customer/contact data exposure.
 
--- Credential / OAuth / audit / sync tables — deny service_role bypass
+-- Credential / OAuth / audit / sync tables — owner access made subject to RLS
 ALTER TABLE xero_oauth_states        FORCE ROW LEVEL SECURITY;
 ALTER TABLE xero_pending_selections  FORCE ROW LEVEL SECURITY;
 ALTER TABLE xero_connections         FORCE ROW LEVEL SECURITY;
