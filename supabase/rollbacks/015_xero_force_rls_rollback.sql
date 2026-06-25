@@ -1,6 +1,5 @@
 -- Rollback: 015_xero_force_rls_rollback.sql
--- Reverses 015_xero_force_rls.sql.
--- Removes FORCE ROW LEVEL SECURITY from Xero tables.
+-- Target repo: jobbot247/tradieflow. Reverses 015_xero_force_rls.sql.
 -- WARNING: After rollback, service_role can bypass RLS on these tables.
 -- Only run under explicit Vinod authorisation.
 
@@ -8,6 +7,7 @@ ALTER TABLE xero_oauth_states        NO FORCE ROW LEVEL SECURITY;
 ALTER TABLE xero_pending_selections  NO FORCE ROW LEVEL SECURITY;
 ALTER TABLE xero_connections         NO FORCE ROW LEVEL SECURITY;
 ALTER TABLE xero_sync_attempts       NO FORCE ROW LEVEL SECURITY;
+ALTER TABLE xero_sync_operations     NO FORCE ROW LEVEL SECURITY;
 ALTER TABLE xero_audit_log           NO FORCE ROW LEVEL SECURITY;
 ALTER TABLE xero_settings            NO FORCE ROW LEVEL SECURITY;
 ALTER TABLE xero_contacts            NO FORCE ROW LEVEL SECURITY;
